@@ -5758,9 +5758,41 @@ export default function DMApp() {
 
                 <div>
                   <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">能力</h4>
-                  <p className="text-xs bg-slate-50 p-2.5 rounded-xl border text-slate-700 whitespace-pre-wrap leading-relaxed">
-                    {activeCard.effect || '通常カード（能力なし）'}
-                  </p>
+                  {activeCard.effect ? (
+                    (() => {
+                      const effectParts = activeCard.effect
+                        .split(/\n\s*\/\s*\n/)
+                        .map((part) => part.trim())
+                        .filter(Boolean);
+                      if (effectParts.length > 1) {
+                        return (
+                          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border text-slate-700 leading-relaxed space-y-2">
+                            {effectParts.map((part, idx) => (
+                              <div key={idx}>
+                                {idx > 0 && (
+                                  <div className="my-2 flex items-center gap-2 text-slate-400">
+                                    <div className="h-px flex-1 bg-slate-200" />
+                                    <span className="text-xs font-black text-slate-500">/</span>
+                                    <div className="h-px flex-1 bg-slate-200" />
+                                  </div>
+                                )}
+                                <p className="whitespace-pre-wrap">{part}</p>
+                              </div>
+                            ))}
+                          </div>
+                        );
+                      }
+                      return (
+                        <p className="text-xs bg-slate-50 p-2.5 rounded-xl border text-slate-700 whitespace-pre-wrap leading-relaxed">
+                          {activeCard.effect}
+                        </p>
+                      );
+                    })()
+                  ) : (
+                    <p className="text-xs bg-slate-50 p-2.5 rounded-xl border text-slate-700 whitespace-pre-wrap leading-relaxed">
+                      通常カード（能力なし）
+                    </p>
+                  )}
                 </div>
 
                 {activeTab === 'deck' ? (
