@@ -586,6 +586,7 @@ export default function DMApp() {
   const [sortBy, setSortBy] = useState<"release" | "name" | "civilization" | "cost" | "rarity">("release");
 
   const [activeCard, setActiveCard] = useState<Card | null>(null);
+  const [backImgFailed, setBackImgFailed] = useState(false);
 
   // 認証モーダル
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -1151,6 +1152,10 @@ export default function DMApp() {
   }, []);
 
   // カード詳細モーダル用：同名の別バージョン一覧（現在選択中を含む全バージョン）
+  useEffect(() => {
+    setBackImgFailed(false);
+  }, [activeCard?.id]);
+
   const activeCardVersions = useMemo(() => {
     if (!activeCard) return [];
     const targetName = normalizeDeckCardName(activeCard.name);
@@ -5733,13 +5738,55 @@ export default function DMApp() {
             </button>
 
             <div className="flex flex-col sm:flex-row gap-5 items-start">
-              <div className="w-full sm:w-1/2 aspect-[5/7] bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 border">
-                {activeCard.image_url ? (
-                  <img src={activeCard.image_url} alt={activeCard.name} className="w-full h-full object-contain" />
-                ) : (
-                  <span className="text-slate-400 text-xs">画像なし</span>
-                )}
-              </div>
+              {(() => {
+                const ctNorm = (activeCard.card_type || '').normalize('NFKC');
+                const isTwinpactCard = ctNorm.includes('/') && ctNorm.includes('呪文') && !ctNorm.includes('サイキック') && !ctNorm.includes('ドラグハート');
+                const effectBlockCount = activeCard.effect
+                  ? activeCard.effect.split(/\n\s*\/\s*\n/).map((part) => part.trim()).filter(Boolean).length
+                  : 0;
+                const derivedBackUrl =
+                  !isTwinpactCard &&
+                  effectBlockCount > 1 &&
+                  activeCard.image_url &&
+                  /a\.(jpg|jpeg|png|webp)(\?.*)?$/i.test(activeCard.image_url)
+                    ? activeCard.image_url.replace(/a\.(jpg|jpeg|png|webp)(\?.*)?$/i, 'b.$1$2')
+                    : null;
+                const showBackImage = Boolean(derivedBackUrl && !backImgFailed);
+
+                if (showBackImage && derivedBackUrl) {
+                  return (
+                    <div className="w-full sm:w-1/2 shrink-0 grid grid-cols-2 sm:grid-cols-1 gap-2.5">
+                      <div className="relative aspect-[5/7] bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center border">
+                        <span className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold">
+                          表面
+                        </span>
+                        <img src={activeCard.image_url || undefined} alt={`${activeCard.name}（表面）`} className="w-full h-full object-contain" />
+                      </div>
+                      <div className="relative aspect-[5/7] bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center border">
+                        <span className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-indigo-600/90 text-white text-[10px] font-bold">
+                          裏面
+                        </span>
+                        <img
+                          src={derivedBackUrl}
+                          alt={`${activeCard.name}（裏面）`}
+                          onError={() => setBackImgFailed(true)}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="w-full sm:w-1/2 aspect-[5/7] bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 border">
+                    {activeCard.image_url ? (
+                      <img src={activeCard.image_url} alt={activeCard.name} className="w-full h-full object-contain" />
+                    ) : (
+                      <span className="text-slate-400 text-xs">画像なし</span>
+                    )}
+                  </div>
+                );
+              })()}
 
               <div className="flex-1 space-y-3">
                 <div>
