@@ -791,10 +791,9 @@ export default function DMApp() {
         // キャッシュ破損時は無視してDBから取得
       }
 
-      if (hasValidCache) return;
-
+      
       try {
-        if (!hasValidCache) setIsSyncingAll(true);
+        setIsSyncingAll(true);
 
         const firstPageRes = await supabase
           .from("cards")
@@ -807,7 +806,7 @@ export default function DMApp() {
         if (isCancelled) return;
 
         const firstBatch = firstPageRes.data || [];
-        if (firstBatch.length > 0) {
+        if (firstBatch.length > 0 && !hasValidCache) {
           setCards((prev) => (prev.length === 0 ? firstBatch : prev));
           setLoading(false);
         }
@@ -829,7 +828,7 @@ export default function DMApp() {
           if (!data || data.length === 0) break;
 
           allCards = allCards.concat(data);
-          setCards([...allCards]);
+          if (!hasValidCache) setCards([...allCards]);
           if (data.length < step) break;
           from += step;
         }
