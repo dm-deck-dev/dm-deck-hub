@@ -1,5 +1,7 @@
 'use client';
 
+import { MobileDeckBuilder } from '@/components/MobileDeckBuilder';
+
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import AuthModal from '@/components/AuthModal';
@@ -4853,8 +4855,64 @@ export default function DMApp() {
           </div>
         </div>
       ) : (
-        /* ================ タブ1・2: 資産管理＆デッキ構築エディタ画面 ================ */
-        <div className={`max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 ${activeTab === 'deck' ? 'flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-6 lg:h-[calc(100vh-4.25rem)] lg:overflow-hidden lg:pb-4' : 'grid grid-cols-1 lg:grid-cols-12 gap-6'}`}>
+        <>
+        {activeTab === 'deck' && (
+          <MobileDeckBuilder
+            deckName={deckName}
+            setDeckName={setDeckName}
+            mainDeckCount={mainDeckCount}
+            hyperspatialCount={hyperspatialCount}
+            grCount={grCount}
+            specialZoneCount={specialZoneCount}
+            totalDeckCardCount={totalDeckCardCount}
+            baseDeckLimit={BASE_DECK_LIMIT}
+            maxDeckLimit={MAX_DECK_LIMIT}
+            maxHyperspatialLimit={MAX_HYPERSPATIAL_LIMIT}
+            maxGrLimit={MAX_GR_LIMIT}
+            startSimulator={startSimulator}
+            openThumbnailPickerBeforeSave={openThumbnailPickerBeforeSave}
+            deckSaving={deckSaving}
+            selectedDeckZoneFilter={selectedDeckZoneFilter}
+            setSelectedDeckZoneFilter={setSelectedDeckZoneFilter}
+            setCurrentPage={setCurrentPage}
+            deckViewMode={deckViewMode}
+            setDeckViewMode={setDeckViewMode}
+            clearDeck={clearDeck}
+            deckMessage={deckMessage}
+            flattenedDeckCards={flattenedDeckCards}
+            deckCardsByZone={deckCardsByZone}
+            deckCards={deckCards}
+            cards={cards}
+            getCardDeckZone={getCardDeckZone}
+            deckCardNameCounts={deckCardNameCounts}
+            normalizeDeckCardName={normalizeDeckCardName}
+            addCardToDeck={addCardToDeck}
+            removeCardFromDeck={removeCardFromDeck}
+            setActiveCard={setActiveCard}
+            searchName={searchName}
+            setSearchName={setSearchName}
+            searchRace={searchRace}
+            setSearchRace={setSearchRace}
+            selectedCivilization={selectedCivilization}
+            setSelectedCivilization={setSelectedCivilization}
+            selectedCardType={selectedCardType}
+            setSelectedCardType={setSelectedCardType}
+            availableCardTypes={availableCardTypes}
+            selectedSet={selectedSet}
+            setSelectedSet={setSelectedSet}
+            availableSetNames={availableSetNames}
+            isFilterActive={isFilterActive}
+            resetFilters={resetFilters}
+            filteredCardsCount={filteredCards.length}
+            loading={loading}
+            paginatedCards={paginatedCards}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            handlePageChange={handlePageChange}
+          />
+        )}
+        {/* ================ タブ1・2: 資産管理＆デッキ構築エディタ画面（PCは従来通り） ================ */}
+        <div className={`max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 ${activeTab === 'deck' ? 'hidden lg:grid lg:grid-cols-12 gap-4 lg:gap-6 lg:h-[calc(100vh-4.25rem)] lg:overflow-hidden lg:pb-4' : 'grid grid-cols-1 lg:grid-cols-12 gap-6'}`}>
           <section ref={cardListTopRef} className={`${activeTab === 'deck' ? 'order-2 lg:order-1 lg:col-span-6 lg:h-full lg:min-h-0 lg:overflow-hidden' : 'lg:col-span-12'} flex flex-col gap-3 sm:gap-4 scroll-mt-20`}>
             <div className={`${activeTab === 'deck' ? 'order-2 lg:order-1 shrink-0' : ''} bg-white p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap gap-2 sm:gap-2.5 items-center`}>
               <div className="relative flex-1 min-w-[130px]">
@@ -5720,6 +5778,7 @@ export default function DMApp() {
             </aside>
           )}
         </div>
+        </>
       )}
 
       {/* ---------------- カード詳細モーダル ---------------- */}
