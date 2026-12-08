@@ -283,17 +283,6 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                     <span className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-white font-extrabold text-[8px] leading-tight">
                       {card.cost ?? '-'}
                     </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeCardFromDeck(card.id);
-                      }}
-                      aria-label={`${card.name}を1枚減らす`}
-                      className="absolute bottom-0.5 right-0.5 h-5 w-5 rounded-full bg-rose-600/95 active:bg-rose-700 text-white flex items-center justify-center shadow cursor-pointer"
-                    >
-                      <Minus className="h-3 w-3" />
-                    </button>
                   </div>
                 ))}
                 {flattenedDeckCards.length === 0 && (
@@ -311,17 +300,6 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                     className="relative aspect-[3/4] rounded-lg overflow-hidden border border-indigo-300 bg-slate-100 active:scale-95 transition cursor-pointer"
                   >
                     {card.image_url && <img src={card.image_url} alt={card.name} className="w-full h-full object-cover" />}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeCardFromDeck(card.id);
-                      }}
-                      aria-label={`${card.name}を1枚減らす`}
-                      className="absolute bottom-0.5 right-0.5 h-5 w-5 rounded-full bg-rose-600/95 active:bg-rose-700 text-white flex items-center justify-center shadow cursor-pointer"
-                    >
-                      <Minus className="h-3 w-3" />
-                    </button>
                   </div>
                 ))}
                 {deckCardsByZone.hyperspatial.length === 0 && (
@@ -339,17 +317,6 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                     className="relative aspect-[3/4] rounded-lg overflow-hidden border border-amber-300 bg-slate-100 active:scale-95 transition cursor-pointer"
                   >
                     {card.image_url && <img src={card.image_url} alt={card.name} className="w-full h-full object-cover" />}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeCardFromDeck(card.id);
-                      }}
-                      aria-label={`${card.name}を1枚減らす`}
-                      className="absolute bottom-0.5 right-0.5 h-5 w-5 rounded-full bg-rose-600/95 active:bg-rose-700 text-white flex items-center justify-center shadow cursor-pointer"
-                    >
-                      <Minus className="h-3 w-3" />
-                    </button>
                   </div>
                 ))}
                 {deckCardsByZone.gr.length === 0 && (
@@ -367,17 +334,6 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                     className="relative aspect-[3/4] rounded-lg overflow-hidden border border-rose-300 bg-slate-100 active:scale-95 transition cursor-pointer"
                   >
                     {card.image_url && <img src={card.image_url} alt={card.name} className="w-full h-full object-cover" />}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        removeCardFromDeck(card.id);
-                      }}
-                      aria-label={`${card.name}を1枚減らす`}
-                      className="absolute bottom-0.5 right-0.5 h-5 w-5 rounded-full bg-rose-600/95 active:bg-rose-700 text-white flex items-center justify-center shadow cursor-pointer"
-                    >
-                      <Minus className="h-3 w-3" />
-                    </button>
                   </div>
                 ))}
                 {deckCardsByZone.special.length === 0 && (
