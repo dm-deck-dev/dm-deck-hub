@@ -5506,7 +5506,7 @@ export default function DMApp() {
                       {selectedDeckZoneFilter === 'main' && (
                       <div>
                         <div className="text-[10px] font-bold text-slate-500 mb-1 flex items-center justify-between">
-                          <span>メインデッキ（40〜60枚・同名4枚まで / クリックで削除）</span>
+                          <span>メインデッキ（40〜60枚・同名4枚まで / クリックで詳細・右上で削除）</span>
                           <span>{flattenedDeckCards.length} / {MAX_DECK_LIMIT}枚</span>
                         </div>
 
@@ -5514,8 +5514,8 @@ export default function DMApp() {
                           {flattenedDeckCards.map((card, idx) => (
                             <div
                               key={`${card.id}-${idx}`}
-                              onClick={() => removeCardFromDeck(card.id)}
-                              title={`${card.name}（クリックで1枚減らす）`}
+                              onClick={() => setActiveCard(card)}
+                              title={`${card.name}（クリックで詳細を表示）`}
                               className="group relative aspect-[3/4] rounded overflow-hidden border border-slate-200 bg-white shadow-2xs cursor-pointer hover:border-red-400 hover:scale-105 transition duration-150"
                             >
                               {card.image_url ? (
@@ -5526,9 +5526,9 @@ export default function DMApp() {
                               <span className="absolute top-0.5 left-0.5 px-0.5 rounded bg-black/80 text-white font-extrabold text-[7px] leading-tight">
                                 {card.cost ?? '-'}
                               </span>
-                              <div className="absolute inset-0 bg-red-600/75 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-bold text-xs">
-                                <Minus className="h-3 w-3" />
-                              </div>
+                              <button type="button" onClick={(e) => { e.stopPropagation(); removeCardFromDeck(card.id); }} title="1枚減らす" className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full bg-red-600/90 hover:bg-red-700 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white shadow cursor-pointer">
+                                <Minus className="h-2.5 w-2.5" />
+                              </button>
                             </div>
                           ))}
 
@@ -5565,8 +5565,8 @@ export default function DMApp() {
                             {deckCardsByZone.hyperspatial.map((card, idx) => (
                               <div
                                 key={`hs-${card.id}-${idx}`}
-                                onClick={() => removeCardFromDeck(card.id)}
-                                title={`${card.name}（クリックで1枚減らす）`}
+                                onClick={() => setActiveCard(card)}
+                                title={`${card.name}（クリックで詳細を表示）`}
                                 className="group relative aspect-[3/4] rounded overflow-hidden border border-indigo-300 bg-white cursor-pointer hover:border-red-400"
                               >
                                 {card.image_url ? (
@@ -5574,9 +5574,9 @@ export default function DMApp() {
                                 ) : (
                                   <div className="text-[6px] text-slate-400 flex items-center justify-center h-full">No Img</div>
                                 )}
-                                <div className="absolute inset-0 bg-red-600/75 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-bold text-xs">
-                                  <Minus className="h-3 w-3" />
-                                </div>
+                                <button type="button" onClick={(e) => { e.stopPropagation(); removeCardFromDeck(card.id); }} title="1枚減らす" className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full bg-red-600/90 hover:bg-red-700 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white shadow cursor-pointer">
+                                  <Minus className="h-2.5 w-2.5" />
+                                </button>
                               </div>
                             ))}
                             {deckCardsByZone.hyperspatial.length < MAX_HYPERSPATIAL_LIMIT &&
@@ -5612,8 +5612,8 @@ export default function DMApp() {
                             {deckCardsByZone.gr.map((card, idx) => (
                               <div
                                 key={`gr-${card.id}-${idx}`}
-                                onClick={() => removeCardFromDeck(card.id)}
-                                title={`${card.name}（クリックで1枚減らす）`}
+                                onClick={() => setActiveCard(card)}
+                                title={`${card.name}（クリックで詳細を表示）`}
                                 className="group relative aspect-[3/4] rounded overflow-hidden border border-amber-300 bg-white cursor-pointer hover:border-red-400"
                               >
                                 {card.image_url ? (
@@ -5621,9 +5621,9 @@ export default function DMApp() {
                                 ) : (
                                   <div className="text-[6px] text-slate-400 flex items-center justify-center h-full">No Img</div>
                                 )}
-                                <div className="absolute inset-0 bg-red-600/75 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-bold text-xs">
-                                  <Minus className="h-3 w-3" />
-                                </div>
+                                <button type="button" onClick={(e) => { e.stopPropagation(); removeCardFromDeck(card.id); }} title="1枚減らす" className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full bg-red-600/90 hover:bg-red-700 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white shadow cursor-pointer">
+                                  <Minus className="h-2.5 w-2.5" />
+                                </button>
                               </div>
                             ))}
                             {deckCardsByZone.gr.length < MAX_GR_LIMIT &&
@@ -5659,8 +5659,8 @@ export default function DMApp() {
                             {deckCardsByZone.special.map((card, idx) => (
                               <div
                                 key={`sp-${card.id}-${idx}`}
-                                onClick={() => removeCardFromDeck(card.id)}
-                                title={`${card.name}（クリックで1枚減らす）`}
+                                onClick={() => setActiveCard(card)}
+                                title={`${card.name}（クリックで詳細を表示）`}
                                 className="group relative aspect-[3/4] rounded overflow-hidden border border-rose-300 bg-white cursor-pointer hover:border-red-400"
                               >
                                 {card.image_url ? (
@@ -5668,9 +5668,9 @@ export default function DMApp() {
                                 ) : (
                                   <div className="text-[6px] text-slate-400 flex items-center justify-center h-full">No Img</div>
                                 )}
-                                <div className="absolute inset-0 bg-red-600/75 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-bold text-xs">
-                                  <Minus className="h-3 w-3" />
-                                </div>
+                                <button type="button" onClick={(e) => { e.stopPropagation(); removeCardFromDeck(card.id); }} title="1枚減らす" className="absolute top-0.5 right-0.5 h-4 w-4 rounded-full bg-red-600/90 hover:bg-red-700 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white shadow cursor-pointer">
+                                  <Minus className="h-2.5 w-2.5" />
+                                </button>
                               </div>
                             ))}
                             {deckCardsByZone.special.length === 0 && (
@@ -5724,7 +5724,7 @@ export default function DMApp() {
 
                               return (
                                 <div key={cardId} className="flex items-center justify-between p-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 transition border border-slate-100 text-xs">
-                                  <div className="flex items-center gap-2 overflow-hidden">
+                                  <div onClick={() => setActiveCard(card)} className="flex items-center gap-2 overflow-hidden flex-1 cursor-pointer">
                                     <div className="h-8 w-6 rounded overflow-hidden bg-slate-200 shrink-0 border">
                                       {card.image_url ? <img src={card.image_url} alt="" className="w-full h-full object-cover" /> : null}
                                     </div>
