@@ -2452,7 +2452,7 @@ export default function DMApp() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 pb-12">
+    <div className={`bg-slate-100 text-slate-900 ${activeTab === 'deck' && deckTabScreen !== 'list' ? 'max-lg:h-[100dvh] max-lg:overflow-hidden max-lg:flex max-lg:flex-col max-lg:pb-0 min-h-screen pb-12' : 'min-h-screen pb-12'}`}>
       {/* ---------------- トレード申請モーダル（1段階目） ---------------- */}
       {isTradeModalOpen && selectedFriend && (
         <div
