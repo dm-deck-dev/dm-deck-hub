@@ -141,7 +141,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   return (
-    <div className="lg:hidden h-[calc(100dvh-3.75rem)] overflow-hidden flex flex-col bg-slate-50 px-2.5 pt-2 pb-2 gap-2">
+    <div className="lg:hidden flex-1 min-h-0 h-[calc(100dvh-3.5rem)] overflow-hidden overscroll-none flex flex-col bg-slate-50 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] gap-1.5">
       {/* 上部：作成中のデッキ（常に固定表示） */}
       <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2.5 flex flex-col gap-1.5 overflow-hidden">
         {/* 1行目：デッキ名・枚数・試運転・保存 */}
@@ -493,7 +493,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
       )}
 
       {/* 下部：横スライドカード一覧 */}
-      <div className="shrink-0 h-[168px] bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2 flex flex-col justify-between">
+      <div className="shrink-0 h-[146px] bg-white rounded-2xl border border-slate-200/90 shadow-sm p-1.5 flex flex-col justify-between">
         <div className="flex items-center justify-between px-1 text-[10px] font-bold text-slate-500 shrink-0">
           <span>← 横スライドでカード選択（タップで詳細 / ＋で追加）</span>
           {totalPages > 1 && (
