@@ -143,7 +143,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
   return (
     <div className="lg:hidden flex-1 min-h-0 overflow-hidden flex flex-col bg-slate-50 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] gap-1.5">
       {/* 上部：作成中のデッキ（常に固定表示） */}
-      <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2 flex flex-col gap-1 overflow-hidden">
+      <div className="shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2 flex flex-col gap-1 overflow-hidden">
         {/* 1行目：デッキ名・枚数・試運転・保存 */}
         <div className="flex items-center gap-1.5 shrink-0">
           <input
@@ -263,7 +263,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
         )}
 
         {/* 3行目：作成中デッキ内のカード一覧（この領域のみ縦スクロール） */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y pr-0.5 pb-1">
+        <div className="max-h-[min(312px,43dvh)] overflow-y-auto overscroll-contain touch-pan-y pr-0.5 pb-0.5">
           {deckViewMode === 'tiles' ? (
             selectedDeckZoneFilter === 'main' ? (
               <div className="grid grid-cols-8 gap-0.5">
@@ -497,7 +497,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
       )}
 
       {/* 下部：横スライドカード一覧 */}
-      <div className="shrink-0 h-[130px] bg-white rounded-2xl border border-slate-200/90 shadow-sm p-1.5 flex flex-col justify-between">
+      <div className="flex-1 min-h-[155px] bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2 flex flex-col justify-between overflow-hidden">
         <div className="flex items-center justify-between px-1 text-[10px] font-bold text-slate-500 shrink-0">
           <span>← 横スライドでカード選択（タップで詳細 / ＋で追加）</span>
           {totalPages > 1 && (
