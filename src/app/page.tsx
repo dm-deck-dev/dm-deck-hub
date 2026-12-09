@@ -6009,16 +6009,6 @@ export default function DMApp() {
         </div>
       )}
 
-      {/* ---------------- フッター（非公式表記・免責事項） ---------------- */}
-      <footer className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-200 text-center text-[11px] text-slate-400 space-y-1">
-        <p className="font-bold text-slate-500">DM Deck Hub（非公式ファンツール）</p>
-        <p>
-          当サイトはデュエル・マスターズ（Duel Masters）の非公式ファンサイトであり、株式会社タカラトミーおよび Wizards of the Coast とは一切関係ありません。
-        </p>
-        <p>
-          掲載されているカード画像・テキスト等の著作権は各権利元に帰属します。
-        </p>
-      </footer>
     </div>
   );
 }

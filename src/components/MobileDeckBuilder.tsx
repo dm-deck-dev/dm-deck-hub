@@ -143,7 +143,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
   return (
     <div className="lg:hidden flex-1 min-h-0 overflow-hidden overscroll-none flex flex-col bg-slate-50 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] gap-1.5">
       {/* 上部：作成中のデッキ（常に固定表示） */}
-      <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2.5 flex flex-col gap-1.5 overflow-hidden">
+      <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2 flex flex-col gap-1 overflow-hidden">
         {/* 1行目：デッキ名・枚数・試運転・保存 */}
         <div className="flex items-center gap-1.5 shrink-0">
           <input
@@ -266,33 +266,37 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
         <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
           {deckViewMode === 'tiles' ? (
             selectedDeckZoneFilter === 'main' ? (
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-8 gap-0.5">
                 {flattenedDeckCards.map((card, idx) => (
                   <div
                     key={`m-main-${card.id}-${idx}`}
                     onClick={() => setActiveCard(card)}
-                    className="relative aspect-[3/4] rounded-lg overflow-hidden border border-slate-200 bg-slate-100 active:scale-95 transition cursor-pointer"
+                    className="relative aspect-[3/4] rounded overflow-hidden border border-slate-200 bg-slate-100 active:scale-95 transition cursor-pointer"
                   >
                     {card.image_url ? (
                       <img src={card.image_url} alt={card.name} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="text-[8px] text-slate-400 flex items-center justify-center h-full p-0.5 text-center">
+                      <div className="text-[6px] text-slate-400 flex items-center justify-center h-full p-0.5 text-center leading-tight">
                         {card.name}
                       </div>
                     )}
-                    <span className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-white font-extrabold text-[8px] leading-tight">
+                    <span className="absolute top-0 left-0 px-0.5 rounded-br bg-black/80 text-white font-extrabold text-[7px] leading-none">
                       {card.cost ?? '-'}
                     </span>
                   </div>
                 ))}
-                {flattenedDeckCards.length === 0 && (
-                  <div className="col-span-5 py-8 text-center text-xs text-slate-400 font-medium">
-                    下の横スライド一覧から「＋」を押して追加してください
-                  </div>
-                )}
+                {flattenedDeckCards.length < baseDeckLimit &&
+                  Array.from({ length: baseDeckLimit - flattenedDeckCards.length }).map((_, emptyIdx) => (
+                    <div
+                      key={`m-empty-${emptyIdx}`}
+                      className="aspect-[3/4] rounded border border-dashed border-slate-200 bg-slate-50/70 flex items-center justify-center text-slate-300 text-[8px] select-none"
+                    >
+                      +
+                    </div>
+                  ))}
               </div>
             ) : selectedDeckZoneFilter === 'hyperspatial' ? (
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-8 gap-1">
                 {deckCardsByZone.hyperspatial.map((card, idx) => (
                   <div
                     key={`m-hs-${card.id}-${idx}`}
@@ -309,7 +313,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                 )}
               </div>
             ) : selectedDeckZoneFilter === 'gr' ? (
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-6 gap-1">
                 {deckCardsByZone.gr.map((card, idx) => (
                   <div
                     key={`m-gr-${card.id}-${idx}`}
@@ -326,7 +330,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-6 gap-1">
                 {deckCardsByZone.special.map((card, idx) => (
                   <div
                     key={`m-sp-${card.id}-${idx}`}
@@ -493,7 +497,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
       )}
 
       {/* 下部：横スライドカード一覧 */}
-      <div className="shrink-0 h-[146px] bg-white rounded-2xl border border-slate-200/90 shadow-sm p-1.5 flex flex-col justify-between">
+      <div className="shrink-0 h-[130px] bg-white rounded-2xl border border-slate-200/90 shadow-sm p-1.5 flex flex-col justify-between">
         <div className="flex items-center justify-between px-1 text-[10px] font-bold text-slate-500 shrink-0">
           <span>← 横スライドでカード選択（タップで詳細 / ＋で追加）</span>
           {totalPages > 1 && (
