@@ -378,7 +378,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
-                          onClick={() => setActiveCard(card)}
+                          onClick={() => removeCardFromDeck(card.id)}
                           className="h-6 w-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700"
                         >
                           <Minus className="h-3 w-3" />
@@ -410,7 +410,8 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
             placeholder="カード名で検索..."
             value={searchName}
             onChange={(e) => setSearchName(e.target.value)}
-            className="w-full pl-8 pr-7 py-1 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            onBlur={() => window.scrollTo(0, 0)}
+            className="w-full pl-8 pr-7 py-0.5 border border-slate-200 rounded-lg text-[16px] leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
           {searchName && (
             <button
@@ -443,7 +444,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
             placeholder="種族..."
             value={searchRace}
             onChange={(e) => setSearchRace(e.target.value)}
-            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs"
+            className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-[16px] leading-tight"
           />
           <select
             value={selectedCivilization}
