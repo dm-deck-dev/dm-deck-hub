@@ -141,7 +141,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   return (
-    <div className="lg:hidden flex-1 min-h-0 overflow-hidden overscroll-none flex flex-col bg-slate-50 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] gap-1.5">
+    <div className="lg:hidden flex-1 min-h-0 overflow-hidden flex flex-col bg-slate-50 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] gap-1.5">
       {/* 上部：作成中のデッキ（常に固定表示） */}
       <div className="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-2 flex flex-col gap-1 overflow-hidden">
         {/* 1行目：デッキ名・枚数・試運転・保存 */}
@@ -263,7 +263,7 @@ export function MobileDeckBuilder<T extends MobileDeckCard>({
         )}
 
         {/* 3行目：作成中デッキ内のカード一覧（この領域のみ縦スクロール） */}
-        <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y pr-0.5 pb-1">
           {deckViewMode === 'tiles' ? (
             selectedDeckZoneFilter === 'main' ? (
               <div className="grid grid-cols-8 gap-0.5">
